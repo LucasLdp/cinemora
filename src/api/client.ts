@@ -4,21 +4,27 @@ import type { ClientOptions, Config } from "#/api/generated/client/types.gen";
 
 export const TMDB_PROXY_BASE_URL = "/api/tmdb";
 
-const TMDB_DIRECT_BASE_URL = "https://api.themoviedb.org";
-
 /**
- * Both environments use the same baseUrl so TanStack Query keys generated on
- * the server match the ones generated in the browser during hydration.
+ * Both environments keep the same baseUrl so the generated TanStack Query keys
+ * match between SSR and hydration.
  *
- * Server: rewrites `/api/tmdb/*` to TMDB directly and injects the server-only
- * access token.
+ * Server: rewrites `/api/tmdb/*` to TMDB and injects the server-only token,
+ * reading `process.env` per request.
  * Browser: uses the default `fetch`, hitting the same-origin proxy route.
  */
 const getFetch = createIsomorphicFn()
 	.server((): typeof fetch => {
 		return async (input, init) => {
 			const request =
-				input instanceof Request ? input : new Request(input, init);
+				input instanceof Request
+					? input
+					: new Request(
+							new URL(
+								input instanceof URL ? input.href : input,
+								"http://localhost",
+							),
+							init,
+						);
 			const requestUrl = new URL(request.url, "http://localhost");
 			const apiPath = requestUrl.pathname.replace(/^\/api\/tmdb/, "");
 
@@ -29,22 +35,15 @@ const getFetch = createIsomorphicFn()
 				);
 			}
 
-			const accessToken = process.env.TMDB_ACCESS_TOKEN;
-
-			if (!accessToken) {
-				throw new Error(
-					"TMDB_ACCESS_TOKEN is not set. Copy .env.example to .env and add your TMDB API read access token.",
-				);
-			}
-
-			const baseUrl = process.env.TMDB_API_BASE_URL || TMDB_DIRECT_BASE_URL;
-			const targetUrl = new URL(apiPath, baseUrl);
+			const { getTmdbServerEnv } = await import("#/server/env");
+			const env = getTmdbServerEnv();
+			const targetUrl = new URL(apiPath, env.baseUrl);
 			targetUrl.search = requestUrl.search;
 
 			const headers = new Headers(request.headers);
 			headers.delete("host");
 			headers.delete("content-length");
-			headers.set("authorization", `Bearer ${accessToken}`);
+			headers.set("authorization", `Bearer ${env.accessToken}`);
 
 			const method = request.method.toUpperCase();
 			const body =
