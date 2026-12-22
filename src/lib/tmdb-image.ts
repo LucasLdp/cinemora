@@ -11,6 +11,11 @@ export type TmdbImageSize =
 	| "w1280"
 	| "original";
 
+/**
+ * TMDB artwork is public, so it is served straight from the image CDN. Going
+ * through our own proxy only added a hop that could fail independently of the
+ * page.
+ */
 export function getTmdbImageUrl(
 	path: string | null | undefined,
 	size: TmdbImageSize = "w500",
@@ -19,5 +24,6 @@ export function getTmdbImageUrl(
 		return null;
 	}
 
-	return `${TMDB_IMAGE_BASE_URL}/${size}${path}`;
+	const normalized = path.startsWith("/") ? path : `/${path}`;
+	return `${TMDB_IMAGE_BASE_URL}/${size}${normalized}`;
 }
