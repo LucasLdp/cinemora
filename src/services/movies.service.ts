@@ -8,6 +8,7 @@ import {
 	moviePopularListInfiniteOptions,
 	moviePopularListOptions,
 	movieRecommendationsOptions,
+	movieReviewsOptions,
 	movieSimilarOptions,
 	movieTopRatedListInfiniteOptions,
 	movieTopRatedListOptions,
@@ -24,6 +25,7 @@ import type {
 	MovieNowPlayingListData,
 	MoviePopularListData,
 	MovieRecommendationsData,
+	MovieReviewsData,
 	MovieSimilarData,
 	MovieTopRatedListData,
 	MovieUpcomingListData,
@@ -95,6 +97,12 @@ export const movieQueries = {
 		movieRecommendationsOptions({
 			path: { movie_id: movieId },
 			query: moviePathQuery(query),
+		}),
+
+	reviews: (movieId: number, query?: MovieReviewsData["query"]) =>
+		movieReviewsOptions({
+			path: { movie_id: movieId },
+			query: { language: TMDB_DEFAULT_LANGUAGE, ...query },
 		}),
 
 	similar: (movieId: number, query?: MovieSimilarData["query"]) =>
