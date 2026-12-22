@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 165" width="260" height="165" fill="none">
+  <defs>
+    <linearGradient id="ct-orange" x1="24" y1="10" x2="206" y2="108" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFB35C"/>
+      <stop offset="0.38" stop-color="#FB923C"/>
+      <stop offset="1" stop-color="#EA580C"/>
+    </linearGradient>
+    <mask id="ct-perforation" maskUnits="userSpaceOnUse" x="0" y="0" width="220" height="112">
+      <rect x="0" y="0" width="220" height="112" rx="9" fill="#fff"/>
+      <g fill="#000">
+        <circle cx="14" cy="0" r="4.2"/>
+        <circle cx="32" cy="0" r="4.2"/>
+        <circle cx="50" cy="0" r="4.2"/>
+        <circle cx="68" cy="0" r="4.2"/>
+        <circle cx="86" cy="0" r="4.2"/>
+        <circle cx="104" cy="0" r="4.2"/>
+        <circle cx="122" cy="0" r="4.2"/>
+        <circle cx="140" cy="0" r="4.2"/>
+        <circle cx="158" cy="0" r="4.2"/>
+        <circle cx="176" cy="0" r="4.2"/>
+        <circle cx="194" cy="0" r="4.2"/>
+        <circle cx="208" cy="0" r="4.2"/>
+        <circle cx="14" cy="112" r="4.2"/>
+        <circle cx="32" cy="112" r="4.2"/>
+        <circle cx="50" cy="112" r="4.2"/>
+        <circle cx="68" cy="112" r="4.2"/>
+        <circle cx="86" cy="112" r="4.2"/>
+        <circle cx="104" cy="112" r="4.2"/>
+        <circle cx="122" cy="112" r="4.2"/>
+        <circle cx="140" cy="112" r="4.2"/>
+        <circle cx="158" cy="112" r="4.2"/>
+        <circle cx="176" cy="112" r="4.2"/>
+        <circle cx="194" cy="112" r="4.2"/>
+        <circle cx="208" cy="112" r="4.2"/>
+        <circle cx="0" cy="56" r="6.5"/>
+        <circle cx="220" cy="56" r="6.5"/>
+      </g>
+    </mask>
+    <filter id="ct-shadow" x="-25%" y="-25%" width="150%" height="160%">
+      <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#000" flood-opacity="0.32"/>
+    </filter>
+    <g id="ct-ticket">
+      <g mask="url(#ct-perforation)">
+        <rect x="0" y="0" width="220" height="112" rx="9" fill="url(#ct-orange)"/>
+        <path d="M0 86C46 100 130 70 220 34V112H0V86Z" fill="#FFF7ED" fill-opacity="0.08"/>
+      </g>
+      <rect x="9" y="8" width="202" height="96" rx="6" stroke="#7C2D12" stroke-opacity="0.68" stroke-width="1.6"/>
+
+      <circle cx="48" cy="56" r="25.5" fill="#231B16"/>
+      <circle cx="48" cy="56" r="4.6" fill="#1A1410"/>
+      <circle cx="40" cy="48" r="5.1" fill="#FB923C"/>
+      <circle cx="56" cy="48" r="5.1" fill="#FB923C"/>
+      <circle cx="40" cy="64" r="5.1" fill="#FB923C"/>
+      <circle cx="56" cy="64" r="5.1" fill="#FB923C"/>
+      <path d="M34 73c-5 4-6 9-4 14" stroke="#231B16" stroke-width="3.2" stroke-linecap="round"/>
+
+      <text x="82" y="43" fill="#FFF7ED" font-family="'Arial Black','Helvetica Neue',Arial,sans-serif" font-size="13.5" font-weight="900" letter-spacing="1.1">CINEMA</text>
+      <text x="82" y="64" fill="#FFF7ED" font-family="'Arial Black','Helvetica Neue',Arial,sans-serif" font-size="21" font-weight="900" letter-spacing="0.4">TICKET</text>
+      <text x="83" y="82" fill="#FFF7ED" font-family="Arial,'Helvetica Neue',sans-serif" font-size="10.5" font-weight="700" letter-spacing="2.2">★ ★ ★</text>
+
+      <g fill="#7C2D12" opacity="0.86">
+        <rect x="168" y="21" width="2.4" height="70"/>
+        <rect x="172.5" y="21" width="1.4" height="70"/>
+        <rect x="176" y="21" width="3" height="70"/>
+        <rect x="181.5" y="21" width="1.6" height="70"/>
+        <rect x="185" y="21" width="2.2" height="70"/>
+        <rect x="189.5" y="21" width="3.2" height="70"/>
+        <rect x="195" y="21" width="1.4" height="70"/>
+        <rect x="198" y="21" width="2.4" height="70"/>
+        <rect x="202" y="21" width="1.8" height="70"/>
+      </g>
+    </g>
+  </defs>
+
+  <g filter="url(#ct-shadow)" transform="translate(30 30) rotate(8) scale(0.86)">
+    <use href="#ct-ticket"/>
+  </g>
+  <g filter="url(#ct-shadow)" transform="translate(20 42) rotate(-9) scale(0.9)">
+    <use href="#ct-ticket"/>
+  </g>
+</svg>
