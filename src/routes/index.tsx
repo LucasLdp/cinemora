@@ -477,12 +477,18 @@ function Home() {
 													<img
 														src={backdrop}
 														alt=""
-														loading="lazy"
-														className="pointer-events-none absolute inset-0 size-full object-cover"
+														loading={copy === 0 && index < 2 ? "eager" : "lazy"}
+														className="pointer-events-none absolute inset-0 size-full object-cover [filter:saturate(1.08)_brightness(1.06)] sm:[filter:none]"
 													/>
 												)}
 												<span
-													className="pointer-events-none absolute inset-0"
+													className="pointer-events-none absolute inset-0 sm:hidden"
+													style={{
+														background: `linear-gradient(90deg, rgba(180,36,20,.86) 0%, rgba(140,26,14,.68) 34%, rgba(48,12,8,.34) 58%, rgba(16,8,6,.16) 74%, rgba(10,6,5,.48) 100%), radial-gradient(circle at 8% 0%, ${style.accent}38, transparent 44%)`,
+													}}
+												/>
+												<span
+													className="pointer-events-none absolute inset-0 hidden sm:block"
 													style={{
 														background: `linear-gradient(90deg, rgba(206,44,25,.94) 0%, rgba(202,41,23,.9) 50%, rgba(170,33,17,.72) 74%, rgba(20,8,6,.42) 100%), radial-gradient(circle at 8% 0%, ${style.accent}33, transparent 42%)`,
 													}}
@@ -497,7 +503,7 @@ function Home() {
 												<span className="pointer-events-none absolute inset-[5px] rounded-[9px] border border-[#ffe7c0]/75 sm:inset-[7px]" />
 												<div className="relative z-10 flex min-w-0 flex-1 items-center gap-2 py-2 pl-4 pr-5 sm:gap-3 sm:pl-7 sm:pr-7">
 													<div className="flex min-w-0 flex-1 flex-col justify-center gap-0.5 sm:gap-1">
-														<span className="flex items-center gap-1.5 font-mono text-[6.5px] font-semibold uppercase tracking-[.18em] text-[#ffe7c0] sm:text-[8px]">
+														<span className="flex items-center gap-1.5 font-mono text-[6.5px] font-semibold uppercase tracking-[.18em] text-[#ffe7c0] [text-shadow:0_1px_4px_rgba(24,6,3,.85)] sm:text-[8px] sm:[text-shadow:none]">
 															<span
 																aria-hidden="true"
 																className="size-1.5 shrink-0 rounded-full"
@@ -509,15 +515,14 @@ function Home() {
 															{year ? ` · ${year}` : ""}
 														</span>
 														<strong
-															className="line-clamp-2 break-words font-display text-[15px] font-bold uppercase leading-[.96] tracking-[-.02em] sm:text-[22px]"
+															className="line-clamp-2 break-words font-display text-[15px] font-bold uppercase leading-[.96] tracking-[-.02em] [text-shadow:0_2px_10px_rgba(28,6,2,.7)] sm:text-[22px] sm:[text-shadow:0_2px_8px_rgba(60,12,4,.35)]"
 															style={{
 																color: TICKET_CREAM,
-																textShadow: "0 2px 8px rgba(60,12,4,.35)",
 															}}
 														>
 															{film.title}
 														</strong>
-														<span className="flex items-center gap-1.5 font-mono text-[7px] font-medium uppercase tracking-[.12em] text-[#ffe7c0]/90 sm:gap-2 sm:text-[8px]">
+														<span className="flex items-center gap-1.5 font-mono text-[7px] font-medium uppercase tracking-[.12em] text-[#ffe7c0]/90 [text-shadow:0_1px_4px_rgba(24,6,3,.85)] sm:gap-2 sm:text-[8px] sm:[text-shadow:none]">
 															<span className="inline-flex items-center gap-1">
 																<Star size={9} fill="currentColor" />{" "}
 																{score ?? "—"}
@@ -539,7 +544,7 @@ function Home() {
 													</span>
 												</div>
 												<div className="relative z-10 flex w-20 shrink-0 flex-col items-end justify-between py-2.5 pl-2 pr-3 sm:w-[108px] sm:py-4 sm:pl-4 sm:pr-5">
-													<span className="font-mono text-[6px] uppercase tracking-[.16em] text-[#ffe7c0]/85 sm:text-[7px]">
+													<span className="font-mono text-[6px] uppercase tracking-[.16em] text-[#ffe7c0]/85 [text-shadow:0_1px_4px_rgba(24,6,3,.9)] sm:text-[7px] sm:[text-shadow:none]">
 														Sessão
 													</span>
 													<strong
@@ -548,7 +553,7 @@ function Home() {
 													>
 														{year ?? "—"}
 													</strong>
-													<span className="font-display text-[6px] font-semibold uppercase tracking-[.12em] text-[#ffe7c0] sm:text-[8px]">
+													<span className="font-display text-[6px] font-semibold uppercase tracking-[.12em] text-[#ffe7c0] [text-shadow:0_1px_4px_rgba(24,6,3,.9)] sm:text-[8px] sm:[text-shadow:none]">
 														Cinemora
 													</span>
 												</div>
