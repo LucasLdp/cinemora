@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Clapperboard } from "lucide-react";
 import type { ReactNode } from "react";
+import { FloatingSearch } from "#/components/organisms/floating-search";
 import { SiteHeader } from "#/components/organisms/site-header";
 import { FOOTER_GENRE_CHIPS } from "#/config/genres";
 
@@ -9,6 +10,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 		<>
 			<SiteHeader />
 			<main>{children}</main>
+			<FloatingSearch />
 			<footer className="border-t border-white/10 bg-[#070709] pt-8">
 				<div className="mx-auto grid w-[calc(100%-2rem)] grid-cols-2 gap-5 pb-7 sm:w-[calc(100%-3rem)] sm:grid-cols-4 sm:gap-8 xl:w-[min(1312px,calc(100%-7rem))]">
 					<div className="col-span-2 sm:col-span-1">
@@ -63,7 +65,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 					</div>
 				</div>
 				<div className="mx-auto flex min-h-20 w-[calc(100%-2rem)] items-center justify-between gap-4 border-t border-white/10 sm:w-[calc(100%-3rem)] xl:w-[min(1312px,calc(100%-7rem))]">
-					<span className="font-editorial text-5xl tracking-tight sm:text-7xl">
+					<span className="font-editorial text-5xl font-semibold tracking-[-.04em] sm:text-7xl">
 						CINEMORA
 					</span>
 					<span className="max-w-36 text-right font-mono text-[6px] uppercase leading-relaxed tracking-wider text-projection">
