@@ -75,6 +75,7 @@
 	* { box-sizing: border-box; }
 	html {
 		color-scheme: dark;
+		color-scheme: only dark;
 		scroll-behavior: smooth;
 		scroll-padding-top: 80px;
 		background: var(--ink);
