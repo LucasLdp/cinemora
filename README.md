@@ -31,13 +31,14 @@
 
 ## Sobre
 
-O **Cinemora** é uma aplicação web de descoberta de filmes em português. A home reúne os filmes em circulação no Brasil, um destaque rotativo, vitrines de populares e bem avaliados, um ticker de ingressos animado e uma seção de gêneros com pipoca 3D. Dali dá para buscar, filtrar por gênero, abrir a página de um filme, ver elenco, trailer, recomendações e resenhas, e guardar títulos na watchlist.
+O **Cinemora** é uma aplicação web de descoberta de filmes em português. A home reúne os filmes em circulação no Brasil, um destaque rotativo, vitrines de populares e bem avaliados, um ticker de ingressos animado e uma seção de gêneros com pipoca 3D. Dali dá para buscar, filtrar por gênero, abrir a página de um filme, ver elenco, trailer, recomendações e resenhas, e guardar títulos para rever na Minha lista.
 
 Todos os dados de filmes vêm da **TMDB API v4**. O Cinemora não inventa catálogo: ele organiza, tipa e apresenta o que a TMDB devolve.
 
 - **Home** (`/`): destaque rotativo, vitrines, ticker de ingressos e gêneros.
 - **Busca** (`/search`): por texto, por gênero ou catálogo popular como fallback.
 - **Filme** (`/movie/$movieId`): detalhes, elenco expansível, trailer, recomendações, similares e resenhas.
+- **Minha lista** (`/minha-lista`): os filmes guardados em três modos — caderno com ingressos colados sobre papel (6 por página, com virada de página), grade e lista — com remoção local.
 - **Watchlist local**: salva no `localStorage`, sem cadastro nem backend.
 - **Acessível e responsivo**: foco visível, diálogos adaptados ao celular e respeito a `prefers-reduced-motion`.
 
@@ -51,7 +52,7 @@ Todos os dados de filmes vêm da **TMDB API v4**. O Cinemora não inventa catál
 | Runtime e build | Bun, Vite 8, TypeScript 6 |
 | Qualidade | Biome |
 
-As fontes do projeto são Clash Display (títulos), Sora (editorial), Inter (texto) e JetBrains Mono (metadados técnicos).
+As fontes do projeto são Clash Display (títulos), Sora (editorial), Inter (texto), JetBrains Mono (metadados técnicos) e Caveat (anotações manuscritas do caderno).
 
 ## Arquitetura
 
@@ -78,7 +79,7 @@ A montagem da home fica em `src/server/tmdb.server.ts`: populares no Brasil via 
 
 ### Estado e cache
 
-O `QueryClient` fica em `src/integrations/tanstack-query/root-provider.tsx`, com `staleTime` de 5 minutos, `gcTime` de 30 minutos, um retry e sem refetch ao focar a janela. Cada estado de busca tem uma chave própria (`genre:…`, `query:…` ou `popular`) compartilhada entre loader e componente. O módulo `src/api/cache.ts` centraliza tags de domínio para invalidação. A watchlist (`useWatchlist`) é deliberadamente local: lê e grava os ids em `localStorage` sob a chave `cinemora:watchlist`.
+O `QueryClient` fica em `src/integrations/tanstack-query/root-provider.tsx`, com `staleTime` de 5 minutos, `gcTime` de 30 minutos, um retry e sem refetch ao focar a janela. Cada estado de busca tem uma chave própria (`genre:…`, `query:…` ou `popular`) compartilhada entre loader e componente. O módulo `src/api/cache.ts` centraliza tags de domínio para invalidação. A watchlist é deliberadamente local: `src/features/movies/hooks/use-watchlist.ts` lê e grava os ids em `localStorage` sob a chave `cinemora:watchlist`, sincroniza abas e componentes por evento próprio e alimenta a Minha lista, que busca os detalhes de cada filme no cache do TanStack Query.
 
 ## Atomic Design
 
