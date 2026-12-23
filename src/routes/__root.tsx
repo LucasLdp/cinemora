@@ -21,6 +21,18 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
 				content: "width=device-width, initial-scale=1",
 			},
 			{
+				name: "color-scheme",
+				content: "only dark",
+			},
+			{
+				name: "supported-color-schemes",
+				content: "dark",
+			},
+			{
+				name: "theme-color",
+				content: "#08080a",
+			},
+			{
 				title: "Cinemora",
 			},
 		],
