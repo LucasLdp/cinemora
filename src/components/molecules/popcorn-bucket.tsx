@@ -608,8 +608,8 @@ export function PopcornBucket({ category }: { category: string }) {
 
 		const scene = new THREE.Scene();
 		const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 40);
-		camera.position.set(0, 2.5, 4.4);
-		camera.lookAt(0, 0.18, 0);
+		camera.position.set(0, 2.45, 3.95);
+		camera.lookAt(0, 0.2, 0);
 
 		const pmrem = new THREE.PMREMGenerator(renderer);
 		const room = new RoomEnvironment();
@@ -734,9 +734,9 @@ export function PopcornBucket({ category }: { category: string }) {
 			frame = window.requestAnimationFrame(animate);
 			if (!state.visible) return;
 
-      clock.update();
+			clock.update();
 			const delta = Math.min(clock.getDelta(), 0.05);
-      const time = clock.getElapsed();
+			const time = clock.getElapsed();
 			const appear = Math.min(1, (performance.now() - state.appearAt) / 620);
 			const eased = 1 - (1 - appear) ** 3;
 			spinner.scale.setScalar(0.86 + eased * 0.14);
