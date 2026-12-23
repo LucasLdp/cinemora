@@ -23,7 +23,7 @@ export function FilmShelf({
 			<div className="mb-4 flex items-end justify-between gap-4 sm:mb-6">
 				<div className="min-w-0">
 					<h2
-						className="font-editorial text-[30px] leading-none tracking-tight text-ivory sm:text-[42px]"
+						className="font-editorial text-[30px] font-semibold leading-none tracking-[-.03em] text-ivory sm:text-[42px]"
 						id={headingId}
 					>
 						{title}
@@ -36,7 +36,7 @@ export function FilmShelf({
 					{action ?? "Ver todos os populares"} <ArrowRight size={14} />
 				</a>
 			</div>
-			<div className="grid auto-cols-[37vw] grid-flow-col gap-3 overflow-x-auto pb-2 sm:auto-cols-[minmax(158px,1fr)] sm:gap-4">
+			<div className="-mx-2 -mt-6 grid auto-cols-[37vw] grid-flow-col gap-3 overflow-x-auto px-2 pb-6 pt-7 sm:auto-cols-[minmax(158px,1fr)] sm:gap-4">
 				{films.map((film, index) => (
 					<FilmTicket key={film.id} film={film} index={index} />
 				))}

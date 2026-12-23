@@ -64,7 +64,10 @@ export function SiteHeader() {
 						Em cartaz
 					</Link>
 				</nav>
-				<search className="ml-auto flex items-center sm:ml-0">
+				<search
+					className="ml-auto flex items-center sm:ml-0"
+					data-search-origin="header"
+				>
 					<Button
 						asChild
 						variant="outline"
