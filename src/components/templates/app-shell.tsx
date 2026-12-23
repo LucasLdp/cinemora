@@ -37,6 +37,9 @@ export function AppShell({ children }: { children: ReactNode }) {
 						<Link to="/" hash="populares" className="no-underline">
 							Em cartaz
 						</Link>
+						<Link to="/minha-lista" className="no-underline">
+							Minha lista
+						</Link>
 					</div>
 					<div className="flex flex-col items-start gap-2 text-[9px] text-ivory-muted [&>span]:mb-1 [&>span]:font-mono [&>span]:text-[8px] [&>span]:uppercase [&>span]:tracking-widest [&>span]:text-gold [&>a:hover]:text-gold">
 						<span>Gêneros</span>
