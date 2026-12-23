@@ -51,18 +51,6 @@ export function AppShell({ children }: { children: ReactNode }) {
 							</Link>
 						))}
 					</div>
-					<div className="flex flex-col items-start gap-2 text-[9px] text-ivory-muted [&>span]:mb-1 [&>span]:font-mono [&>span]:text-[8px] [&>span]:uppercase [&>span]:tracking-widest [&>span]:text-gold [&>a:hover]:text-gold">
-						<span>Cinemora</span>
-						<Link to="/" hash="aclamados" className="no-underline">
-							Sobre nós
-						</Link>
-						<Link to="/" hash="populares" className="no-underline">
-							Curadoria
-						</Link>
-						<Link to="/" hash="generos" className="no-underline">
-							Central de ajuda
-						</Link>
-					</div>
 				</div>
 				<div className="mx-auto flex min-h-20 w-[calc(100%-2rem)] items-center justify-between gap-4 border-t border-white/10 sm:w-[calc(100%-3rem)] xl:w-[min(1312px,calc(100%-7rem))]">
 					<span className="font-editorial text-5xl font-semibold tracking-[-.04em] sm:text-7xl">
