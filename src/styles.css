@@ -1,5 +1,5 @@
 @import url("https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Sora:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Sora:wght@400;500;600;700&display=swap");
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 @import "tw-animate-css";
@@ -40,6 +40,7 @@
 	--font-display: "Clash Display", "Inter", sans-serif;
 	--font-editorial: "Sora", "Inter", sans-serif;
 	--font-mono: "JetBrains Mono", ui-monospace, monospace;
+	--font-hand: "Caveat", "Sora", cursive;
 	--color-ink: var(--ink);
 	--color-ink-raised: var(--ink-raised);
 	--color-surface: var(--surface);
@@ -114,6 +115,100 @@
 	*::-webkit-scrollbar-track { background: transparent; }
 	*::-webkit-scrollbar-thumb { background: rgba(244, 240, 232, 0.16); border-radius: 999px; }
 	*::-webkit-scrollbar-thumb:hover { background: rgba(232, 180, 90, 0.45); }
+}
+
+@layer components {
+	/* Aged paper stock for the Minha lista journal. Kept in CSS so the grain,
+	   ruled lines and spine shading stay crisp behind animated pages. */
+	.journal-paper {
+		position: relative;
+		background-color: #efe2c8;
+		background-image:
+			radial-gradient(120% 90% at 12% 8%, rgba(255, 252, 240, 0.85) 0%, transparent 50%),
+			radial-gradient(90% 80% at 92% 94%, rgba(156, 117, 70, 0.28) 0%, transparent 55%),
+			repeating-linear-gradient(
+				0deg,
+				rgba(86, 62, 34, 0.065) 0px,
+				rgba(86, 62, 34, 0.065) 1px,
+				transparent 1px,
+				transparent 27px
+			),
+			linear-gradient(135deg, #f3e8d2 0%, #ecdfc5 55%, #e7d6b8 100%);
+		color: #2c2117;
+		box-shadow:
+			0 1px 0 rgba(255, 255, 255, 0.35) inset,
+			0 0 0 1px rgba(70, 45, 20, 0.14),
+			0 18px 30px -18px rgba(0, 0, 0, 0.65),
+			0 40px 80px -30px rgba(0, 0, 0, 0.8);
+	}
+	.journal-paper::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		pointer-events: none;
+		opacity: 0.26;
+		mix-blend-mode: multiply;
+		border-radius: inherit;
+		background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+		background-size: 160px 160px;
+	}
+	/* Page turns hinge on the edge the sheet is being flipped toward: pressing
+	   "Próxima" peels the sheet from its left edge, "Anterior" from the right. */
+	.journal-pages[data-dir="1"] [data-journal-page] {
+		transform-origin: 0% 50%;
+	}
+	.journal-pages[data-dir="-1"] [data-journal-page] {
+		transform-origin: 100% 50%;
+	}
+	/* Tickets are taped to the paper with a slight tilt. Hovering or focusing
+	   peels one off the sheet: straightens, lifts and deepens its shadow. */
+	.journal-ticket {
+		position: relative;
+		transform: rotate(var(--tilt, 0deg));
+		transform-origin: 50% 60%;
+		filter:
+			drop-shadow(0 9px 9px rgba(42, 24, 8, 0.34))
+			drop-shadow(0 2px 2px rgba(42, 24, 8, 0.18));
+		transition:
+			transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+			filter 0.42s ease;
+	}
+	.journal-ticket:hover,
+	.journal-ticket:focus-within,
+	.journal-ticket.is-lifted {
+		transform: rotate(0deg) translateY(-10px) scale(1.028);
+		filter:
+			drop-shadow(0 26px 20px rgba(42, 24, 8, 0.5))
+			drop-shadow(0 4px 4px rgba(42, 24, 8, 0.25));
+	}
+	.journal-ticket:active:not(.is-lifted) {
+		transform: rotate(0deg) translateY(-4px) scale(1.015);
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.journal-ticket:hover,
+		.journal-ticket:focus-within,
+		.journal-ticket:active,
+		.journal-ticket.is-lifted {
+			transform: rotate(var(--tilt, 0deg));
+		}
+	}
+	@media (min-width: 768px) {
+		.journal-paper::after {
+			content: "";
+			position: absolute;
+			inset: 0;
+			z-index: 4;
+			pointer-events: none;
+			background: linear-gradient(
+				90deg,
+				transparent 45.5%,
+				rgba(74, 48, 22, 0.16) 49.6%,
+				rgba(255, 250, 235, 0.28) 50%,
+				rgba(74, 48, 22, 0.2) 50.4%,
+				transparent 54.5%
+			);
+		}
+	}
 }
 
 @keyframes poster-arrive {
