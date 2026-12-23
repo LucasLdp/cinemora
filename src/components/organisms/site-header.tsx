@@ -1,5 +1,5 @@
 import { Link, useLocation, useNavigate } from "@tanstack/react-router";
-import { Clapperboard, Search } from "lucide-react";
+import { Clapperboard, Search, Ticket } from "lucide-react";
 import { type FormEvent, useEffect, useState } from "react";
 import { Button } from "#/components/ui/button";
 import { Input } from "#/components/ui/input";
@@ -63,44 +63,59 @@ export function SiteHeader() {
 					>
 						Em cartaz
 					</Link>
+					<Link
+						to="/minha-lista"
+						className="no-underline transition-colors hover:text-gold"
+					>
+						Minha lista
+					</Link>
 				</nav>
-				<search
-					className="ml-auto flex items-center sm:ml-0"
-					data-search-origin="header"
-				>
+				<div className="ml-auto flex items-center gap-2 sm:ml-0">
 					<Button
 						asChild
 						variant="outline"
 						size="icon"
 						className="border-white/15 sm:hidden"
 					>
-						<Link to="/search" search={{}} aria-label="Abrir busca">
-							<Search size={16} aria-hidden="true" />
+						<Link to="/minha-lista" aria-label="Minha lista">
+							<Ticket size={16} aria-hidden="true" />
 						</Link>
 					</Button>
-					<form
-						onSubmit={submit}
-						className="relative hidden w-[215px] items-center sm:flex"
-					>
-						<Search
-							className="pointer-events-none absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-projection"
-							aria-hidden="true"
-						/>
-						<label className="sr-only" htmlFor="site-search">
-							Buscar filmes
-						</label>
-						<Input
-							id="site-search"
-							name="q"
-							value={query}
-							onChange={(event) => setQuery(event.target.value)}
-							placeholder="Buscar filmes, pessoas..."
-							autoComplete="off"
-							enterKeyHint="search"
-							className="h-[34px] border-white/10 bg-white/5 pl-9 pr-3 text-[9px]"
-						/>
-					</form>
-				</search>
+					<search className="flex items-center" data-search-origin="header">
+						<Button
+							asChild
+							variant="outline"
+							size="icon"
+							className="border-white/15 sm:hidden"
+						>
+							<Link to="/search" search={{}} aria-label="Abrir busca">
+								<Search size={16} aria-hidden="true" />
+							</Link>
+						</Button>
+						<form
+							onSubmit={submit}
+							className="relative hidden w-[215px] items-center sm:flex"
+						>
+							<Search
+								className="pointer-events-none absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-projection"
+								aria-hidden="true"
+							/>
+							<label className="sr-only" htmlFor="site-search">
+								Buscar filmes
+							</label>
+							<Input
+								id="site-search"
+								name="q"
+								value={query}
+								onChange={(event) => setQuery(event.target.value)}
+								placeholder="Buscar filmes, pessoas..."
+								autoComplete="off"
+								enterKeyHint="search"
+								className="h-[34px] border-white/10 bg-white/5 pl-9 pr-3 text-[9px]"
+							/>
+						</form>
+					</search>
+				</div>
 			</div>
 		</header>
 	);
