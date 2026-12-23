@@ -31,7 +31,7 @@ export function FilmPoster({
 		/>
 	) : (
 		<div
-			className={`grid size-full place-items-center bg-surface p-4 text-center font-editorial text-2xl text-ivory-muted ${size === "hero" ? "aspect-[2/2.95]" : "aspect-[2/2.9]"}`}
+			className={`grid size-full place-items-center bg-surface p-4 text-center font-editorial text-2xl font-semibold text-ivory-muted ${size === "hero" ? "aspect-[2/2.95]" : "aspect-[2/2.9]"}`}
 			role="img"
 			aria-label={`Pôster indisponível para ${title}`}
 		>
