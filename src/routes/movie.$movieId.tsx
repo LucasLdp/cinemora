@@ -3,10 +3,12 @@ import {
 	ArrowLeft,
 	ArrowRight,
 	ArrowUpRight,
+	ChevronDown,
 	Clock3,
 	Play,
 	Star,
 } from "lucide-react";
+import { useState } from "react";
 import { FilmPoster } from "#/components/atoms/film-poster";
 import { Rating } from "#/components/atoms/rating";
 import type { Film } from "#/components/molecules/film-ticket";
@@ -26,6 +28,7 @@ function MovieRoute() {
 	const { details, credits, recommendations, reviews, similar, videos } =
 		useMovieDiscovery(Number(movieId));
 	const watchlist = useWatchlist(Number(movieId));
+	const [showAllCast, setShowAllCast] = useState(false);
 	const film = details.data;
 	const cast = credits.data?.cast?.filter((person) => person.id != null) ?? [];
 	const director = credits.data?.crew?.find(
@@ -240,7 +243,7 @@ function MovieRoute() {
 				<section className="mx-auto w-[calc(100%-2rem)] py-8 sm:w-[calc(100%-3rem)] xl:w-[min(1312px,calc(100%-7rem))]">
 					<div className="mb-4 flex items-end justify-between gap-4 sm:mb-6">
 						<div>
-							<h2 className="font-editorial text-[30px] leading-none sm:text-[42px]">
+							<h2 className="font-editorial text-[30px] font-semibold leading-none tracking-[-.03em] sm:text-[42px]">
 								Mergulhe antes da sessão
 							</h2>
 						</div>
@@ -273,25 +276,47 @@ function MovieRoute() {
 				</section>
 			)}
 			{cast.length > 0 && (
-				<section className="mx-auto w-[calc(100%-2rem)] py-5 sm:w-[calc(100%-3rem)] xl:w-[min(1312px,calc(100%-7rem))]">
-					<div className="mb-4 flex items-end justify-between gap-4 sm:mb-6">
+				<section
+					className="mx-auto w-[calc(100%-2rem)] py-5 sm:w-[calc(100%-3rem)] xl:w-[min(1312px,calc(100%-7rem))]"
+					id="elenco"
+				>
+					<div className="mb-4 flex flex-wrap items-end justify-between gap-3 sm:mb-6">
 						<div>
-							<h2 className="font-editorial text-[30px] leading-none sm:text-[42px]">
+							<h2 className="flex items-center gap-2.5 font-editorial text-[30px] font-semibold leading-none tracking-[-.03em] sm:text-[42px]">
+								<Star
+									className="size-6 shrink-0 text-gold sm:size-8"
+									fill="currentColor"
+									aria-hidden="true"
+								/>
 								Elenco em destaque
 							</h2>
 						</div>
-						<a
-							className="inline-flex shrink-0 items-center gap-1 text-[9px] text-ivory-muted no-underline"
-							href="#elenco"
-						>
-							Ver elenco completo <ArrowRight size={14} />
-						</a>
+						{cast.length > 8 && (
+							<Button
+								type="button"
+								variant="ghost"
+								size="sm"
+								onClick={() => setShowAllCast((value) => !value)}
+								aria-expanded={showAllCast}
+								aria-controls="elenco-grid"
+								className="shrink-0 text-gold hover:text-pastel"
+							>
+								{showAllCast
+									? "Mostrar menos"
+									: `Ver elenco completo (${cast.length})`}
+								<ChevronDown
+									size={14}
+									aria-hidden="true"
+									className={`transition-transform duration-300 ${showAllCast ? "rotate-180" : ""}`}
+								/>
+							</Button>
+						)}
 					</div>
 					<div
-						className="grid auto-cols-[29vw] grid-flow-col gap-3 overflow-x-auto sm:auto-cols-[minmax(130px,1fr)]"
-						id="elenco"
+						className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-6"
+						id="elenco-grid"
 					>
-						{cast.slice(0, 8).map((person) => {
+						{(showAllCast ? cast : cast.slice(0, 8)).map((person) => {
 							const profileImage = getTmdbImageUrl(person.profile_path, "w185");
 							return (
 								<article className="grid min-w-0 gap-1.5" key={person.id}>
@@ -307,7 +332,7 @@ function MovieRoute() {
 											loading="lazy"
 										/>
 									) : (
-										<div className="grid aspect-[1/1.12] place-items-center rounded-lg bg-surface font-editorial text-4xl text-gold">
+										<div className="grid aspect-[1/1.12] place-items-center rounded-lg bg-surface font-editorial text-4xl font-semibold text-gold">
 											{person.name?.slice(0, 1) || "?"}
 										</div>
 									)}
@@ -334,7 +359,7 @@ function MovieRoute() {
 			<section className="mx-auto w-[calc(100%-2rem)] py-10 sm:w-[calc(100%-3rem)] xl:w-[min(1312px,calc(100%-7rem))]">
 				<div className="mb-4 flex items-end justify-between gap-4 sm:mb-6">
 					<div>
-						<h2 className="font-editorial text-[30px] leading-none sm:text-[42px]">
+						<h2 className="font-editorial text-[30px] font-semibold leading-none tracking-[-.03em] sm:text-[42px]">
 							Críticas da comunidade
 						</h2>
 					</div>
@@ -403,7 +428,7 @@ function MovieRoute() {
 						<span className="font-mono text-[8px] uppercase tracking-[.16em] text-projection">
 							A próxima sessão é sua
 						</span>
-						<h2 className="my-3 font-editorial text-[40px] leading-[.9] sm:text-5xl">
+						<h2 className="my-3 font-editorial text-[40px] font-semibold leading-[.9] tracking-[-.03em] sm:text-5xl">
 							Que história
 							<br />
 							vem depois?

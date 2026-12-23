@@ -178,7 +178,7 @@ function ResultsView({
 		<div>
 			<div className="mb-5 flex flex-wrap items-end justify-between gap-x-4 gap-y-2 border-b border-white/10 pb-4">
 				<div className="min-w-0">
-					<h2 className="flex items-center gap-2.5 font-editorial text-3xl leading-none sm:text-4xl">
+					<h2 className="flex items-center gap-2.5 font-editorial text-3xl font-semibold leading-none tracking-[-.03em] sm:text-4xl">
 						{accent && (
 							<span
 								aria-hidden="true"

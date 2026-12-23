@@ -1,24 +1,16 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import {
-	ArrowLeft,
-	ArrowRight,
-	ArrowUpRight,
-	Film,
-	Play,
-	Star,
-} from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Play, Star } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { type CSSProperties, lazy, Suspense, useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
+import { ticketMaskStyle } from "#/components/atoms/ticket-mask";
+import { GenreBackdrop } from "#/components/molecules/genre-backdrop";
 import { MovieSearchForm } from "#/components/molecules/movie-search-form";
 import { PopcornBucketArt } from "#/components/molecules/popcorn-bucket-art";
 import { FilmShelf } from "#/components/organisms/film-shelf";
 import { AppShell } from "#/components/templates/app-shell";
 import { Button } from "#/components/ui/button";
 import { getMovieGenreName } from "#/config/genres";
-import {
-	type GenreStyle,
-	resolveGenreStyle,
-} from "#/features/movies/genre-styles";
+import { resolveGenreStyle } from "#/features/movies/genre-styles";
 import {
 	homeFeedQueryOptions,
 	useHomeFeed,
@@ -31,52 +23,21 @@ const PopcornBucket = lazy(() =>
 	})),
 );
 
-const TICKET_BARCODE = [
-	{ id: "bar-1", height: 22 },
-	{ id: "bar-2", height: 32 },
-	{ id: "bar-3", height: 26 },
-	{ id: "bar-4", height: 36 },
-	{ id: "bar-5", height: 20 },
-	{ id: "bar-6", height: 34 },
-	{ id: "bar-7", height: 24 },
-	{ id: "bar-8", height: 30 },
+const TICKET_BARS = [
+	{ id: "bar-1", width: 2 },
+	{ id: "bar-2", width: 1 },
+	{ id: "bar-3", width: 3 },
+	{ id: "bar-4", width: 1 },
+	{ id: "bar-5", width: 2 },
+	{ id: "bar-6", width: 3 },
+	{ id: "bar-7", width: 1 },
+	{ id: "bar-8", width: 2 },
+	{ id: "bar-9", width: 1 },
+	{ id: "bar-10", width: 3 },
+	{ id: "bar-11", width: 1 },
 ];
 
-/** Genre pattern printed inside each film's ticker ticket. */
-function genreTicketPattern(style: GenreStyle): CSSProperties {
-	const color = style.patternColor;
-	switch (style.pattern) {
-		case "dots":
-			return {
-				backgroundImage: `radial-gradient(${color} 1.2px, transparent 1.5px)`,
-				backgroundSize: "9px 9px",
-			};
-		case "stripes":
-			return {
-				backgroundImage: `repeating-linear-gradient(135deg, ${color} 0 2px, transparent 2px 12px)`,
-			};
-		case "grid":
-			return {
-				backgroundImage: `linear-gradient(${color} 1px, transparent 1px), linear-gradient(90deg, ${color} 1px, transparent 1px)`,
-				backgroundSize: "16px 16px",
-			};
-		case "splatter":
-			return {
-				backgroundImage: `radial-gradient(circle at 20% 28%, ${color} 0 5px, transparent 6px), radial-gradient(circle at 74% 70%, ${color} 0 7px, transparent 8px), radial-gradient(circle at 42% 84%, ${color} 0 3px, transparent 4px)`,
-				backgroundSize: "64px 64px",
-			};
-		case "drips":
-			return {
-				backgroundImage: `repeating-linear-gradient(90deg, ${color} 0 2px, transparent 2px 15px)`,
-				maskImage:
-					"linear-gradient(180deg, transparent 8%, #000 46%, #000 76%, transparent 100%)",
-				WebkitMaskImage:
-					"linear-gradient(180deg, transparent 8%, #000 46%, #000 76%, transparent 100%)",
-			};
-		default:
-			return {};
-	}
-}
+const TICKET_CREAM = "#fff3d8";
 
 export const Route = createFileRoute("/")({
 	loader: async ({ context }) => {
@@ -183,7 +144,7 @@ function Home() {
 								<h1 className="max-w-[950px] font-display text-[clamp(3rem,12vw,4.8rem)] font-semibold leading-[.86] tracking-[-.045em] sm:text-[clamp(5rem,9vw,8.6rem)]">
 									{lead.title}
 								</h1>
-								<p className="my-4 max-w-xl font-editorial text-xl italic leading-tight text-gold-bright sm:my-5 sm:text-3xl">
+								<p className="my-4 max-w-xl font-editorial text-base font-medium leading-snug tracking-[-.02em] text-gold-bright sm:my-5 sm:text-xl">
 									{leadExtras?.details?.tagline ||
 										"Uma história para descobrir"}
 								</p>
@@ -299,6 +260,7 @@ function Home() {
 			<section
 				className="relative z-20 mx-auto -mt-20 w-[calc(100%-2rem)] rounded-xl border border-white/10 bg-ink-raised/95 p-3 shadow-2xl backdrop-blur-xl sm:-mt-16 sm:w-[min(1120px,calc(100%-4rem))] sm:p-6"
 				aria-label="Buscar filmes"
+				data-search-origin="hero"
 			>
 				<MovieSearchForm />
 				<div className="mt-2 flex items-center gap-2 overflow-x-auto whitespace-nowrap text-[8px] text-projection [&>a]:rounded-full [&>a]:border [&>a]:border-white/10 [&>a]:px-2 [&>a]:py-1 [&>a]:text-ivory-muted [&>a]:no-underline">
@@ -326,7 +288,7 @@ function Home() {
 				<div className="mx-auto w-[calc(100%-2rem)] sm:w-[calc(100%-3rem)] xl:w-[min(1312px,calc(100%-7rem))]">
 					<div className="mb-4 flex items-end justify-between gap-4 sm:mb-6">
 						<div>
-							<h2 className="font-editorial text-[30px] leading-none text-ivory sm:text-[42px]">
+							<h2 className="font-editorial text-[30px] font-semibold leading-none tracking-[-.03em] text-ivory sm:text-[42px]">
 								Bem avaliados na TMDB
 							</h2>
 						</div>
@@ -357,7 +319,7 @@ function Home() {
 									<span className="font-mono text-[8px] uppercase tracking-widest text-gold">
 										Nota TMDB · {ratedFilms[0].release_date?.slice(0, 4)}
 									</span>
-									<h3 className="mt-2 font-editorial text-4xl">
+									<h3 className="mt-2 font-editorial text-4xl font-semibold tracking-[-.03em]">
 										{ratedFilms[0].title}
 									</h3>
 									<p className="line-clamp-3 text-[10px] leading-relaxed text-ivory-muted">
@@ -459,81 +421,111 @@ function Home() {
 									film.backdrop_path ?? film.poster_path,
 									"w780",
 								);
+								const year = film.release_date?.slice(0, 4);
+								const score = film.vote_average?.toFixed(1);
 								return (
 									<div
 										key={`${copy}-${film.id}`}
-										className="relative mr-4 flex h-24 w-[300px] shrink-0 items-center overflow-hidden rounded-xl border px-3 sm:mr-6 sm:h-[120px] sm:w-[430px] sm:px-4"
+										className="relative mr-3 h-[92px] w-[330px] shrink-0 sm:mr-5 sm:h-[124px] sm:w-[448px]"
 										style={{
-											borderColor: `${style.accent}66`,
-											background: `linear-gradient(120deg, ${style.paper} 0%, #17131b 55%, #09090b 100%)`,
-											boxShadow: `inset 0 0 34px ${style.emissive}2e, 0 12px 30px rgba(0,0,0,.38)`,
+											filter: "drop-shadow(0 12px 18px rgba(0,0,0,.42))",
 										}}
 									>
-										{backdrop && (
-											<img
-												src={backdrop}
-												alt=""
-												loading="lazy"
-												className="pointer-events-none absolute inset-0 size-full object-cover"
-											/>
-										)}
-										<span
-											className="pointer-events-none absolute inset-0"
+										<div
+											className="relative flex size-full overflow-hidden"
 											style={{
-												background: `linear-gradient(90deg, rgba(8,8,10,.94) 0%, rgba(8,8,10,.82) 46%, rgba(8,8,10,.48) 74%, rgba(8,8,10,.72) 100%), linear-gradient(115deg, ${style.paper}40 0%, transparent 55%)`,
+												...ticketMaskStyle,
+												background:
+													"linear-gradient(105deg, #e04427 0%, #d2361e 52%, #b42815 100%)",
 											}}
-										/>
-										<span
-											className="pointer-events-none absolute inset-0 opacity-30 mix-blend-screen"
-											style={genreTicketPattern(style)}
-										/>
-										<span className="absolute -left-2 top-1/2 size-4 -translate-y-1/2 rounded-full bg-[#09090b]" />
-										<span className="absolute -right-2 top-1/2 size-4 -translate-y-1/2 rounded-full bg-[#09090b]" />
-										<span className="relative z-10 flex min-w-0 flex-1 flex-col justify-center gap-1 pr-2">
+										>
+											{backdrop && (
+												<img
+													src={backdrop}
+													alt=""
+													loading="lazy"
+													className="pointer-events-none absolute inset-0 size-full object-cover"
+												/>
+											)}
 											<span
-												className="flex items-center gap-1.5 font-mono text-[7px] uppercase tracking-[.2em] sm:text-[8px]"
-												style={{ color: style.accent }}
-											>
-												<Film size={10} strokeWidth={2.2} />{" "}
-												{primaryGenre ?? "Cinema"}
-												{film.release_date
-													? ` · ${film.release_date.slice(0, 4)}`
-													: ""}
-											</span>
-											<strong
-												className="line-clamp-2 break-words font-display text-[14px] font-semibold uppercase leading-[1.02] tracking-[-.01em] text-ivory sm:text-[19px]"
-												style={{ textShadow: "0 2px 10px rgba(0,0,0,.55)" }}
-											>
-												{film.title}
-											</strong>
-											<span className="flex items-center gap-2 text-[8px] font-medium text-ivory/80 sm:text-[9px]">
-												<span
-													className="inline-flex items-center gap-1"
-													style={{ color: style.accent }}
+												className="pointer-events-none absolute inset-0"
+												style={{
+													background: `linear-gradient(90deg, rgba(206,44,25,.94) 0%, rgba(202,41,23,.9) 50%, rgba(170,33,17,.72) 74%, rgba(20,8,6,.42) 100%), radial-gradient(circle at 8% 0%, ${style.accent}33, transparent 42%)`,
+												}}
+											/>
+											<span
+												className="pointer-events-none absolute inset-0"
+												style={{
+													background:
+														"radial-gradient(ellipse at top left, rgba(255,231,192,.16), transparent 48%)",
+												}}
+											/>
+											<span className="pointer-events-none absolute inset-[5px] rounded-[9px] border border-[#ffe7c0]/75 sm:inset-[7px]" />
+											<div className="relative z-10 flex min-w-0 flex-1 items-center gap-2 py-2 pl-4 pr-5 sm:gap-3 sm:pl-7 sm:pr-7">
+												<div className="flex min-w-0 flex-1 flex-col justify-center gap-0.5 sm:gap-1">
+													<span className="flex items-center gap-1.5 font-mono text-[6.5px] font-semibold uppercase tracking-[.18em] text-[#ffe7c0] sm:text-[8px]">
+														<span
+															aria-hidden="true"
+															className="size-1.5 shrink-0 rounded-full"
+															style={{
+																backgroundColor: style.accent,
+															}}
+														/>
+														{primaryGenre ?? "Cinema"}
+														{year ? ` · ${year}` : ""}
+													</span>
+													<strong
+														className="line-clamp-2 break-words font-display text-[15px] font-bold uppercase leading-[.96] tracking-[-.02em] sm:text-[22px]"
+														style={{
+															color: TICKET_CREAM,
+															textShadow: "0 2px 8px rgba(60,12,4,.35)",
+														}}
+													>
+														{film.title}
+													</strong>
+													<span className="flex items-center gap-1.5 font-mono text-[7px] font-medium uppercase tracking-[.12em] text-[#ffe7c0]/90 sm:gap-2 sm:text-[8px]">
+														<span className="inline-flex items-center gap-1">
+															<Star size={9} fill="currentColor" />{" "}
+															{score ?? "—"}
+														</span>
+														<span aria-hidden="true">·</span>
+														<span className="truncate">
+															{genreNames[1] ?? "Sessão"}
+														</span>
+													</span>
+												</div>
+												<span className="hidden h-11 w-11 shrink-0 items-stretch justify-center gap-[2px] border border-[#ffe7c0]/60 bg-[#fff3d8] px-1.5 py-2 sm:flex">
+													{TICKET_BARS.map((bar) => (
+														<span
+															key={bar.id}
+															className="block bg-[#2a120b]"
+															style={{ width: bar.width }}
+														/>
+													))}
+												</span>
+											</div>
+											<div className="relative z-10 flex w-20 shrink-0 flex-col items-end justify-between py-2.5 pl-2 pr-3 sm:w-[108px] sm:py-4 sm:pl-4 sm:pr-5">
+												<span className="font-mono text-[6px] uppercase tracking-[.16em] text-[#ffe7c0]/85 sm:text-[7px]">
+													Sessão
+												</span>
+												<strong
+													className="font-display text-[15px] font-bold leading-none sm:text-[20px]"
+													style={{ color: TICKET_CREAM }}
 												>
-													<Star size={10} fill="currentColor" />{" "}
-													{film.vote_average?.toFixed(1) ?? "—"}
+													{year ?? "—"}
+												</strong>
+												<span className="font-display text-[6px] font-semibold uppercase tracking-[.12em] text-[#ffe7c0] sm:text-[8px]">
+													Cinemora
 												</span>
-												<span className="text-ivory/45">·</span>
-												<span className="uppercase tracking-[.14em] text-ivory/55">
-													{genreNames[1] ?? "Ticket"}
-												</span>
+											</div>
+											<span className="pointer-events-none absolute inset-y-[10px] right-20 z-10 border-l border-dashed border-[#ffe7c0]/75 sm:right-[108px]" />
+											<span
+												className="absolute right-[63px] top-1/2 z-20 grid size-[34px] -translate-y-1/2 place-items-center rounded-full border-[2.5px] border-[#8f1c0f] bg-[#fff3d8] font-display text-[11px] font-bold leading-none shadow-[0_4px_10px_rgba(0,0,0,.3)] sm:right-[84px] sm:size-12 sm:border-[3px] sm:text-[15px]"
+												style={{ color: "#1a120c" }}
+											>
+												{score ?? "★"}
 											</span>
-										</span>
-										<span className="relative z-10 hidden h-full shrink-0 flex-col items-center justify-between border-l border-dashed border-white/20 pl-3 sm:flex">
-											<span className="flex h-11 items-center gap-[2px] opacity-75">
-												{TICKET_BARCODE.map((bar) => (
-													<span
-														key={bar.id}
-														className="block w-[1.5px] rounded-full bg-ivory/70"
-														style={{ height: bar.height }}
-													/>
-												))}
-											</span>
-											<span className="font-mono text-[6px] uppercase tracking-[.2em] text-ivory/50">
-												Cinemora
-											</span>
-										</span>
+										</div>
 									</div>
 								);
 							})}
@@ -542,44 +534,45 @@ function Home() {
 				</div>
 			</div>
 			<section
-				className="mx-auto grid w-[calc(100%-2rem)] gap-6 py-12 sm:w-[calc(100%-3rem)] sm:grid-cols-[.8fr_.52fr_1.2fr] sm:items-center sm:gap-8 sm:py-20 xl:w-[min(1312px,calc(100%-7rem))]"
+				className="relative isolate overflow-hidden border-y border-white/5"
 				id="generos"
 			>
-				<div className="max-w-md">
-					<h2 className="font-editorial text-[42px] leading-[.9] sm:text-[58px]">
-						Que história
-						<br />
-						você quer viver <em>hoje?</em>
-					</h2>
-					<p className="mt-3 max-w-sm text-[10px] leading-relaxed text-ivory-muted">
-						Do épico ao intimista, do suspense ao riso solto. Encontre o próximo
-						filme pelo clima que você quer sentir hoje.
-					</p>
-					<Link
-						className="mt-3 inline-flex items-center gap-1 text-[9px] text-gold no-underline"
-						to="/search"
-						search={{}}
-					>
-						Ver catálogo completo <ArrowUpRight size={14} />
-					</Link>
-				</div>
-				<div className="grid grid-cols-[108px_minmax(0,1fr)] items-center gap-3 sm:contents">
+				<AnimatePresence initial={false}>
 					<motion.div
-						className="h-48 sm:h-64"
+						key={activeGenreStyle.key}
+						aria-hidden="true"
+						className="pointer-events-none absolute inset-0"
 						initial={
-							reduceMotion ? false : { opacity: 0, scale: 0.94, rotate: -4 }
+							reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 1.06 }
+						}
+						animate={{ opacity: 1, scale: 1 }}
+						exit={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.97 }}
+						transition={{
+							duration: reduceMotion ? 0.15 : 0.7,
+							ease: [0.22, 1, 0.36, 1],
+						}}
+					>
+						<GenreBackdrop style={activeGenreStyle} />
+					</motion.div>
+				</AnimatePresence>
+
+				<div className="relative z-10 mx-auto flex w-[calc(100%-2rem)] flex-col items-center pb-14 pt-10 sm:w-[calc(100%-3rem)] sm:pb-20 sm:pt-14 xl:w-[min(1312px,calc(100%-7rem))]">
+					<motion.div
+						className="relative mx-auto h-[330px] w-full max-w-[370px] shrink-0 sm:h-[500px] sm:max-w-[540px]"
+						initial={
+							reduceMotion ? false : { opacity: 0, scale: 0.92, rotate: -3 }
 						}
 						animate={{ opacity: 1, scale: 1, rotate: 0 }}
 						transition={{
-							duration: reduceMotion ? 0.15 : 0.45,
+							duration: reduceMotion ? 0.15 : 0.5,
 							ease: [0.22, 1, 0.36, 1],
 						}}
 					>
 						<div
 							aria-hidden="true"
-							className="pointer-events-none absolute inset-0 rounded-full opacity-80 blur-2xl transition-[background] duration-500"
+							className="pointer-events-none absolute left-1/2 top-1/2 h-[92%] w-[92%] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-85 blur-3xl transition-[background] duration-700"
 							style={{
-								background: `radial-gradient(circle at 50% 60%, ${activeGenreStyle.accent}33, transparent 62%)`,
+								background: `radial-gradient(circle, ${activeGenreStyle.accent}66 0%, ${activeGenreStyle.paper}2e 42%, transparent 72%)`,
 							}}
 						/>
 						<div className="relative size-full">
@@ -592,76 +585,88 @@ function Home() {
 							</Suspense>
 						</div>
 					</motion.div>
-					<div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-						{genresList.slice(0, 8).map((genre, index) => {
-							const genreStyle = resolveGenreStyle(genre.name, index);
-							const color = genreStyle.accent;
-							const selected = genre.id === activeGenre?.id;
-							return (
-								<motion.button
-									key={genre.id}
-									type="button"
-									aria-pressed={selected}
-									onClick={() => setActiveGenreId(genre.id ?? null)}
-									whileHover={reduceMotion ? undefined : { y: -3 }}
-									whileTap={reduceMotion ? undefined : { scale: 0.98 }}
-									className="group relative flex min-h-[64px] flex-col justify-end overflow-hidden rounded-lg border bg-ink-raised p-3 text-left text-ivory transition-colors sm:min-h-20"
-									style={{
-										borderColor: selected ? color : "rgba(255,255,255,.1)",
-										boxShadow: selected
-											? `inset 0 0 26px ${color}26`
-											: undefined,
-									}}
-								>
-									<span
-										aria-hidden="true"
-										className="absolute inset-x-0 bottom-0 h-[2px] origin-left transition-transform duration-300"
+
+					<h2 className="mt-2 max-w-4xl text-center font-editorial text-[38px] font-semibold leading-[.95] tracking-[-.035em] text-ivory [text-shadow:0_6px_34px_rgba(8,8,10,.85)] sm:mt-3 sm:text-[64px]">
+						Que história você quer viver{" "}
+						<span className="text-gold-bright">hoje?</span>
+					</h2>
+
+					<div className="mt-6 w-full overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mt-8">
+						<div className="mx-auto flex w-max items-center gap-2 px-1">
+							{genresList.slice(0, 8).map((genre, index) => {
+								const genreStyle = resolveGenreStyle(genre.name, index);
+								const color = genreStyle.accent;
+								const selected = genre.id === activeGenre?.id;
+								return (
+									<motion.button
+										key={genre.id}
+										type="button"
+										aria-pressed={selected}
+										onClick={() => setActiveGenreId(genre.id ?? null)}
+										whileHover={reduceMotion ? undefined : { y: -2 }}
+										whileTap={reduceMotion ? undefined : { scale: 0.96 }}
+										className="group inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full border px-3.5 py-2 text-[10px] font-medium backdrop-blur-md transition-[color,background-color,border-color,box-shadow] duration-300 sm:px-4 sm:py-2.5 sm:text-xs"
 										style={{
-											backgroundColor: color,
-											transform: `scaleX(${selected ? 1 : 0.18})`,
-											opacity: selected ? 1 : 0.45,
+											borderColor: selected ? color : "rgba(255,255,255,.16)",
+											backgroundColor: selected
+												? `${color}29`
+												: "rgba(10,10,12,.56)",
+											color: selected ? "#fff8e8" : "rgba(244,240,232,.82)",
+											boxShadow: selected
+												? `0 0 28px -6px ${color}, inset 0 0 18px ${color}24`
+												: "inset 0 1px 0 rgba(255,255,255,.04)",
 										}}
-									/>
-									<span
-										aria-hidden="true"
-										className="mb-2 block size-2 rounded-full"
-										style={{
-											backgroundColor: genreStyle.paper,
-											boxShadow: `0 0 10px ${color}80`,
-										}}
-									/>
-									<span className="text-[10px] font-medium transition-colors group-hover:text-gold sm:text-xs">
+									>
+										<span
+											aria-hidden="true"
+											className="size-2 shrink-0 rounded-full transition-transform duration-300 group-hover:scale-125"
+											style={{
+												backgroundColor: color,
+												boxShadow: `0 0 10px ${color}`,
+											}}
+										/>
 										{genre.name}
-									</span>
-									<ArrowUpRight
-										className="absolute right-2 top-2 text-projection group-hover:text-gold"
-										size={13}
-									/>
-								</motion.button>
-							);
-						})}
+									</motion.button>
+								);
+							})}
+						</div>
+					</div>
+
+					<p className="mx-auto mt-4 max-w-xl text-center text-[10px] leading-relaxed text-ivory-muted [text-shadow:0_2px_14px_rgba(8,8,10,.95)] sm:mt-5 sm:text-xs">
+						Do épico ao intimista, do suspense ao riso solto. Encontre o próximo
+						filme pelo clima que você quer sentir hoje.
+					</p>
+
+					<div className="mt-5 flex flex-wrap items-center justify-center gap-2 sm:mt-6 sm:gap-3">
+						<Link
+							to="/search"
+							search={{
+								q: "",
+								genre: activeGenre?.id,
+								label: activeGenre?.name,
+							}}
+							className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 text-[10px] font-bold text-ink no-underline transition-transform duration-300 hover:scale-[1.02] sm:text-xs"
+							style={{
+								background: `linear-gradient(135deg, #f6e3a4 0%, ${activeGenreStyle.accent} 100%)`,
+								boxShadow: `0 16px 38px -16px ${activeGenreStyle.accent}, inset 0 1px 0 rgba(255,255,255,.45)`,
+							}}
+						>
+							Ver filmes de {activeGenre?.name ?? "todos os gêneros"}
+							<ArrowUpRight size={15} />
+						</Link>
+						<Link
+							className="inline-flex min-h-11 items-center gap-1 rounded-full px-3 text-[10px] text-gold no-underline transition-colors hover:text-pastel sm:text-xs"
+							to="/search"
+							search={{}}
+						>
+							Ver catálogo completo <ArrowUpRight size={14} />
+						</Link>
 					</div>
 				</div>
-				<Link
-					className="col-span-full mt-2 inline-flex min-h-10 items-center justify-center gap-2 justify-self-end rounded-full border px-4 text-center text-[10px] text-ivory no-underline transition"
-					style={{
-						borderColor: `${activeGenreStyle.accent}59`,
-						boxShadow: `inset 0 0 20px ${activeGenreStyle.accent}1f`,
-					}}
-					to="/search"
-					search={{
-						q: "",
-						genre: activeGenre?.id,
-						label: activeGenre?.name,
-					}}
-				>
-					Ver filmes de {activeGenre?.name ?? "todos os gêneros"}
-					<ArrowUpRight size={14} />
-				</Link>
 			</section>
 			<section className="relative mx-auto flex min-h-72 w-[calc(100%-2rem)] items-start justify-between overflow-hidden border-y border-white/10 py-10 sm:w-[calc(100%-3rem)] sm:items-center xl:w-[min(1312px,calc(100%-7rem))]">
 				<div>
-					<h2 className="font-editorial text-[42px] leading-[.9] sm:text-[64px]">
+					<h2 className="font-editorial text-[42px] font-semibold leading-[.9] tracking-[-.035em] sm:text-[64px]">
 						Reserve seu lugar
 						<br />
 						na próxima sessão.
